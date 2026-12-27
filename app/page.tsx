@@ -1,7 +1,8 @@
 'use client';
 import { request } from './local';
+import { CloudEntry } from './CloudEntry';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import { LayoutDashboard, ReceiptText, Shapes, HardDrive, TriangleAlert, Download, Plus, RotateCw, Sparkles, CircleCheck, X } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, Shapes, Cloud, HardDrive, TriangleAlert, Download, Plus, RotateCw, Sparkles, CircleCheck, X } from 'lucide-react';
 import { type Expense, type Ledger, type Period, type Scope, todayString, categoryOf, pathTo, scopeName, ALL, sortRows, predicate, inPeriod, empty, type Filter, monthOf, splitTotals, isIncome, mergeCats } from './book';
 import { DateBar, Hero } from './ui';
 import { Management, Overview, Details } from './sections';
@@ -38,12 +39,13 @@ export default function Page(){
   const [wizard,setWizard]=useState(false);
   const [prefs,setPrefs]=useState<Prefs>(favorite);
   const [monthOpen,setMonthOpen]=useState(false);
+  const [cloudOpen,setCloudOpen]=useState(false);
   const [exporting,setExport]=useState(false);
   const [error,warn]=useState('');
   const [toast,setToast]=useState('');
   const clock=useRef<number|undefined>(undefined);
   const seq=useRef(0),locked=useRef(false);
-  const modal=!!(spend||cat||wizard||monthOpen||exporting||organizing!==null);
+  const modal=!!(spend||cat||wizard||monthOpen||cloudOpen||exporting||organizing!==null);
   function tip(s:string){
     window.clearTimeout(clock.current);setToast(s);clock.current=window.setTimeout(()=>setToast(''),2600)
   }
@@ -195,6 +197,7 @@ export default function Page(){
       <div className="tools">
         <button className={'sync '+sync} onClick={load} aria-label="刷新本机账本" title="账目仅保存在当前浏览器。点击重新读取" disabled={sync==='wait'||busy}>{sync==='wait'?<RotateCw size={17}/>:sync==='err'?<TriangleAlert size={19}/>:<HardDrive size={19}/>}<span>{sync==='err'?'重试':sync==='wait'?'读取中':'已存本机'}</span></button>
         <button className="export" aria-label="导出账单" title="导出账单" disabled={!ready} onClick={()=>setExport(true)}><Download size={17}/><span>导出账单</span></button>
+        <button type="button" className="cloudOpen" aria-haspopup="dialog" onClick={()=>setCloudOpen(true)}><Cloud size={18} aria-hidden="true"/>登录同步</button>
       </div>
     </div></header>
     <main className="shell">
@@ -205,7 +208,7 @@ export default function Page(){
           <Overview key={data.revision} {...shared} today={today} seeFlow={s=>{see(s);setFilter(income?'in':'out')}} period={p} rows={current} edit={edit} hide={hide} otherPeriod={otherPeriod} expanded={expand} expand={id=>setExpand(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id])}/>
         </>:tab===1?<Details all={rows} query={query} setQuery={setQuery} filter={filter} setFilter={setFilter} rows={filtered} cats={cats} scope={scope} setScope={setScope} add={add} edit={edit} hide={hide} otherPeriod={otherPeriod} q={q} setQ={setQ} period={p} toggle={toggle}/>:<Management {...shared} count={issues.length} organize={(id='')=>{warn('');setOrganizing(id)}}/>}
       </>}
-      {ready&&<p className="localNote">账目仅保存在此浏览器，请在清除网站数据前导出账单。</p>}
+      {ready&&<p className="localNote">当前为本机账本，账目仅保存在此浏览器。请定期导出备份。</p>}
     </main>
     {spend&&<SpendForm {...base} prefs={prefs} error={cat?'':error} period={p} today={today} dialog={spend} close={()=>{setSpend(null);warn('')}} done={spentDone} create={(a,inc)=>newCat(a,undefined,inc)}/>}
     {cat&&<CategoryForm {...base} dialog={cat} close={()=>{setCat(null);warn('')}} done={categoryDone}/>}
@@ -213,6 +216,7 @@ export default function Page(){
     {monthOpen&&<MonthForm {...base} hidden={hide} period={p} close={()=>{setMonthOpen(false);warn('')}} done={()=>{setMonthOpen(false);tip('月度设置已保存')}}/>}
     {organizing!==null&&<OrganizeDialog {...base} issues={issues} hide={hide} initial={organizing}
       close={()=>{setOrganizing(null);warn('')}} done={()=>{setOrganizing(null);setExpand([]);setQuery(clearQuery);setScope(ALL);warn('');tip('分类已整理，账目已更新')}}/>}
+    {cloudOpen&&<CloudEntry close={()=>setCloudOpen(false)}/>}
     {exporting&&<ExportForm data={data} filtered={filtered} period={p} label={tab===1?(filter==='both'?'':filter==='in'?'收入 · ':'支出 · ')+scopeName(cats,scope)+(q.trim()?' · '+q.trim():'')+(queryLabel(query)?' · '+queryLabel(query):''):'全部分类'} close={()=>setExport(false)} hide={hide}/>}
     {toast&&<div role="status" className="toast"><CircleCheck size={19}/>{toast}<button onClick={()=>setToast('')} aria-label="关闭提示"><X size={15}/></button></div>}
   </>

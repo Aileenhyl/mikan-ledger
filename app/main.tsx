@@ -6,5 +6,6 @@ import './update.css';
 import './extras.css';
 import './explore.css';
 import './charts.css';
+import './cloud.css';
 
 createRoot(document.getElementById('root')!).render(<Page/>);

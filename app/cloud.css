@@ -1,0 +1,46 @@
+/* Public ledger and its separate cloud sign-in entry */
+.bar .tools{gap:14px}
+.cloudOpen{background:var(--soft);color:var(--deep);padding:0 14px;border-radius:10px;min-height:38px;font-size:.9rem;line-height:1.2;font-weight:600;white-space:nowrap}
+.cloudOpen:hover{background:#d7ecdd}
+.cloudEntry{color:#53665a;line-height:1.65}
+.cloudEntry h3{font-size:1rem;color:var(--ink)}
+.cloudIntro,.cloudTransfer h3,.cloudVisit{display:flex;align-items:center;gap:9px}
+.cloudIntro{align-items:flex-start;gap:13px}
+.cloudIntro img{flex:none}
+.cloudIntro p,.cloudTransfer p{font-size:.94rem;margin-top:6px;text-wrap:pretty}
+.cloudVisit{margin-top:18px;justify-content:center;min-height:45px;text-decoration:none;font-size:1rem}
+.cloudVisit:focus-visible{outline:3px solid #6eba9b80;outline-offset:2px}
+.cloudTransfer{border-top:1px solid var(--border);margin-top:21px;padding-top:18px}
+.cloudTransfer h3 svg{color:var(--green)}
+.cloudTransfer .secondary{margin-top:14px;width:100%;color:var(--deep)}
+.cloudTransfer .cloudWarning,.cloudTransfer p[role]{font-size:.875rem;margin-top:9px}
+.cloudTransfer p[role=status]{color:var(--green)}
+.cloudTransfer p[role=alert]{color:var(--red)}
+@media (min-width:741px) and (max-width:980px){
+  .bar .tools{gap:9px}
+  .bar .sync span{display:none}
+}
+@media (min-width:741px) and (max-width:840px){
+  .bar .export span{display:none}
+  .bar .export{width:38px;padding:0}
+  .bar .sync{width:30px}
+  .bar .cloudOpen{padding-inline:10px}
+}
+@media (max-width:740px){
+  .bar .tools{gap:10px}
+  .bar .tools .sync,.bar .tools .export{min-width:34px;min-height:40px}
+  .bar .cloudOpen{font-size:.875rem;gap:5px;padding-inline:11px}
+}
+@media (max-width:475px){
+  .bar .sync span{display:none}
+  .bar .tools{gap:6px}
+}
+@media (max-width:398px){
+  .bar .export span{display:none}
+}
+@media (max-width:352px){
+  .cloudOpen svg{display:none}
+  .bar .cloudOpen{padding-inline:8px}
+  .bar .tools{gap:3px}
+  .cloudIntro img{width:35px;height:35px}
+}
