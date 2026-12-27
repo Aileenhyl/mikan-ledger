@@ -1,0 +1,78 @@
+.mxExtras {
+  margin: 15px 0 18px;
+  padding: 13px 14px 15px;
+  border: 1px solid #dfe9df;
+  background: #f7faf6;
+  border-radius: 15px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: .9rem;
+}
+.mxExtras .mxGroup,.mxExtras .mxCombos {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:7px;
+}
+.mxExtras .mxTitle,.mxExtras .mxHeading {
+  display:flex;
+  gap:7px;
+  align-items:center;
+  font-weight:600;
+}
+.mxExtras .mxHeading {justify-content:space-between}
+.mxExtras .mxHeading>span {overflow-wrap:anywhere;font-size:.875rem;font-weight:500;color:#465a4f}
+.mxExtras .mxTitle svg {color:var(--green)}
+.mxExtras .mxTitle small {color:#68786c;font-weight:400;font-size:.81rem}
+.mxExtras .mxGroup:has(.mxTitle) {padding-top:12px;border-top:1px solid #e1e8df}
+.mxExtras .mxChoices {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mxExtras .mxChoices button,.mxExtras .mxCombos button {
+  max-width:100%;
+  min-height:32px;
+  padding:4px 10px;
+  border-radius:9px;
+  background:white;
+  color:#405349;
+  border:1px solid #dce5db;
+  font-size:.875rem;
+  gap:4px;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+.mxExtras .mxChoices button[aria-pressed=true] {background:#e3f2e8;color:var(--deep);border-color:#6ead8c;font-weight:550}
+.mxExtras .mxChoices .mxExpand,.mxExtras .mxText {
+  min-height:30px;
+  border:0;
+  padding:2px;
+  background:transparent;
+  color:var(--green);
+  font-size:.875rem;
+  font-weight:500;
+  gap:3px;
+}
+.mxExtras .mxExpand[aria-expanded=true] svg {transform:rotate(180deg)}
+.mxExtras .mxCombos button {
+  padding:7px 9px;
+  justify-content:flex-start;
+  color:#75531c;
+  background:#fff6db;
+  border-color:#f2dfaf;
+}
+.mxExtras .mxCombos .mxTitle svg {color:#a56e1d}
+.mxExtras .mxCombos button span {min-width:0}
+.mxExtras .mxSaved summary {font-size:.875rem;color:var(--green);cursor:pointer}
+.mxExtras .mxSaved[open] summary {margin-bottom:6px}
+.mxExtras input {height:39px;padding:0 10px;border-radius:9px;font-size:.9375rem}
+.mxExtras input::placeholder {font-size:.875rem;color:#748178}
+.mxExtras .mxPair {display:grid;align-items:center;grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;gap:6px}
+.mxExtras .mxWarn {font-size:.875rem;color:var(--red)}
+@media (hover:hover) {
+  .mxExtras .mxText:hover,.mxExtras .mxChoices button:hover {background:#ecf5ed;color:var(--deep)}
+  .mxExtras .mxCombos button:hover {border-color:#d4a955;background:#fff0c9}
+}
+@media (max-width:550px) {
+  .mxExtras {padding:12px 10px}
+  .mxExtras input {font-size:1rem}
+  .mxExtras .mxChoices button {min-height:35px;padding:4px 9px}
+  .mxExtras .mxChoices .mxExpand {padding-inline:2px}
+}

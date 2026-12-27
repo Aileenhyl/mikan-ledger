@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none">
+  <title>小橘账本</title>
+  <defs>
+    <path id="face" d="M10 43Q8 24 14 11Q16 6 21 8Q33 13 39 21Q48 19 57 21Q63 13 75 8Q80 6 82 11Q88 24 86 43C100 71 80 88 48 88S-4 71 10 43Z"/>
+    <clipPath id="mask"><use href="#face"/></clipPath>
+  </defs>
+  <use href="#face" fill="#ffb43d"/>
+  <g clip-path="url(#mask)">
+    <path fill="#fff9e9" d="M0 60C11 64 26 61 36 53C43 47 53 47 60 53C70 61 85 64 96 60V94H0Z"/>
+    <path fill="#dc7024" d="M31 21L37 18L39 31Q39 35 35 33Q32 31 31 21M43 17H53L51 32Q48 39 45 32ZM65 21L59 18L57 31Q57 35 61 33Q64 31 65 21"/>
+  </g>
+  <path fill="#f17b41" d="M19 36Q18 29 20 20Q27 24 30 28Q23 31 19 36M77 36Q78 29 76 20Q69 24 66 28Q73 31 77 36"/>
+  <g fill="#ff9472">
+    <ellipse cx="19" cy="62" rx="7.5" ry="4.8"/>
+    <ellipse cx="77" cy="62" rx="7.5" ry="4.8"/>
+  </g>
+  <g fill="#263830">
+    <ellipse cx="28.5" cy="51" rx="4.35" ry="5.7"/>
+    <ellipse cx="67.5" cy="51" rx="4.35" ry="5.7"/>
+    <path d="M43.5 57Q42 54 48 54T52.5 57Q48 63 43.5 57"/>
+  </g>
+  <g stroke="#263830" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 58V62M37 62C38 68 46 68 48 62C50 68 58 68 59 62" stroke-width="3.9"/>
+    <use href="#face" stroke-width="5.5"/>
+  </g>
+</svg>
