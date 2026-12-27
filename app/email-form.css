@@ -1,0 +1,37 @@
+.emForm{color:var(--ink);min-width:0}
+.emModes{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:2px;padding:4px;border-radius:12px;background:var(--light)}
+.emModes button{font-weight:550;font-size:.94rem;color:#5e6c62;min-height:38px;border-radius:9px;white-space:nowrap}
+.emModes button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 5px #203c2c1c;font-weight:650}
+.emModes button:enabled:hover,.emLabel button:enabled:hover{color:var(--deep)}
+.emNotice{display:flex;align-items:flex-start;gap:8px;background:#fff5e1;border-radius:11px;padding:11px 12px;color:#805117;margin-top:13px;font-size:.875rem;line-height:1.55}
+.emNotice svg{margin-top:2px;flex:none}
+.emForm .emTest{margin:0 0 12px}
+.emDelivery{margin-top:14px;padding:12px 14px 15px;background:var(--soft);border-radius:12px}
+.emDelivery strong{color:var(--deep);font-size:1rem}
+.emDelivery bdi{display:block;color:var(--deep);font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.emDelivery p{font-size:.9rem;line-height:1.6;color:#415f4d;margin-top:7px}
+.emField{margin-top:13px}
+.emLabel{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;min-height:28px}
+.emLabel label{font-weight:560;font-size:.94rem}
+.emLabel button{color:var(--green);min-height:32px;font-size:.9rem;font-weight:550}
+.emLabel button:disabled{color:#68786c;opacity:1}
+.emInput{position:relative;display:flex;align-items:center;color:#728278}
+.emInput>svg{position:absolute;left:13px;pointer-events:none}
+.emInput input{padding-left:41px;color:var(--ink);font-size:1rem;height:46px}
+.emInput input[name=password]{padding-right:46px}
+.emInput input:disabled,.emInput input[readonly]{background:#f7f9f6;color:#647368;opacity:1}
+.emInput input[aria-invalid=true]{border-color:var(--red)}
+.emInput:focus-within>svg{color:var(--green)}
+.emToggle{position:absolute;right:3px;width:40px;height:40px;border-radius:9px}
+.emToggle:enabled:hover{background:var(--soft);color:var(--green)}
+.emForm .emHelp,.emForm .emError{font-size:.875rem;line-height:1.6;margin:7px 0 0;overflow-wrap:anywhere}
+.emForm .emHelp{color:#657268}
+.emForm .emError{color:var(--red)}
+.emForm .emSubmit{width:100%;min-height:46px;margin-top:17px;font-size:1rem}
+.emForm .emSubmit:disabled{background:#56836b;opacity:.72;box-shadow:none}
+.emSubmit svg{animation:spin 1.3s linear infinite}
+@media(max-width:389px){
+  .emModes button{font-size:.875rem}
+  .emNotice{padding:10px}
+  .emField{margin-top:10px}
+}

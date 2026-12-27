@@ -1,24 +1,28 @@
 {
   "name": "mikan-ledger",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --experimental-strip-types --test tests/*.mjs",
+    "test": "node --experimental-strip-types --test tests/*.mjs supabase/tests/*.mjs",
     "check": "tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
     "lucide-react": "1.31.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "zod": "3.25.76"
   },
   "devDependencies": {
-    "esbuild": "0.28.0",
-    "typescript": "5.9.3",
+    "@electric-sql/pglite": "0.6.4",
     "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.0",
+    "typescript": "5.9.3"
   }
 }

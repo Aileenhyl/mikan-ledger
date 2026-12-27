@@ -44,3 +44,30 @@
   .bar .tools{gap:3px}
   .cloudIntro img{width:35px;height:35px}
 }
+.cloudIntro>div{min-width:0;overflow-wrap:anywhere}
+.cloudIntro h3{font-size:1.04rem}
+.cloudIntro p{margin-top:2px}
+.cloudIntro svg{display:inline-block;vertical-align:middle;color:var(--green)}
+.cloudEntry .emForm{margin-top:19px}
+.cloudEntry .cloudVisit{width:100%}
+.cloudEntry .cloudVisit.secondary{color:var(--deep)}
+.cloudDivider{display:flex;align-items:center;gap:12px;font-size:.875rem;margin-top:17px;line-height:1.45;color:#657268}
+.cloudDivider::before,.cloudDivider::after{content:'';height:1px;flex:1;background:var(--border)}
+.cloudDivider+.cloudVisit{margin-top:12px}
+.cloudEntry>.cloudWarning{font-size:.875rem;margin-top:10px;line-height:1.55}
+.cloudTransfer summary{font-weight:580;font-size:.94rem;cursor:pointer;color:var(--green)}
+details.cloudTransfer{margin-top:12px;padding-top:12px}
+.cloudEntry .accountHint{margin-top:15px;font-size:.95rem}
+.cloudEntry .cloudError{color:var(--red);font-size:.9rem;margin-top:10px}
+.cloudEntry .chooseBackup{position:relative;display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;margin-top:8px;color:var(--green);cursor:pointer;overflow:hidden;font-size:.94rem}
+.chooseBackup input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+.chooseBackup:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.importOffer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--soft);color:var(--deep);font-size:.94rem;padding:10px;border-radius:12px;margin-top:16px}
+
+@media(max-width:400px),(max-height:780px){
+  .sheet:has(.cloudEntry) .modalHead{margin-bottom:12px}
+  .cloudEntry .emForm{margin-top:13px}
+  .cloudEntry .cloudIntro p{font-size:.875rem}
+  .cloudEntry .emField,.cloudEntry .emNotice,.cloudEntry .emSubmit,.cloudDivider{margin-top:10px}
+  .cloudEntry .emLabel{min-height:24px}
+}
